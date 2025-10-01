@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodero Condos - Propiedades Vacacionales de Lujo en Cancún</title>
+    <meta name="description" content="Descubre nuestras exclusivas propiedades vacacionales en Cancún. Reserva directamente con nosotros y disfruta de la auténtica experiencia caribeña.">
+    
+    <!-- Preconexión para mejorar rendimiento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Script de Elfsight para Google Reviews -->
+    <script src="https://elfsightcdn.com/platform.js" async></script>
+    
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --white: #ffffff;
+            --gray: #95a5a6;
+            --success: #27ae60;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            --spacing-3xl: 4rem;
+            --font-size-lg: 1.25rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius);
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('assets/imagenes/hero/3602.png');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: var(--spacing-3xl) 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-lg);
+            animation: fadeIn 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto var(--spacing-2xl);
+            animation: fadeIn 1.5s ease;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-lg {
+            padding: var(--spacing-lg) var(--spacing-2xl);
+            font-size: var(--font-size-lg);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .bg-light {
+            background-color: var(--light);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--gray);
+        }
+
+        .mb-5 {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .mt-3 {
+            margin-top: var(--spacing-lg);
+        }
+
+        .me-2 {
+            margin-right: var(--spacing-sm);
+        }
+
+        /* Flex Utilities */
+        .d-flex {
+            display: flex;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+
+        .gap-3 {
+            gap: var(--spacing-lg);
+        }
+
+        /* NUEVO: Motor de Reservas Horizontal */
+        .horizontal-booking-engine {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            padding: var(--spacing-xl);
+            margin: calc(-1 * var(--spacing-xl)) auto var(--spacing-3xl);
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+        }
+
+        .horizontal-booking-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            align-items: end;
+        }
+
+        .horizontal-booking-form .form-group {
+            margin-bottom: 0;
+        }
+
+        .horizontal-booking-form .btn {
+            height: fit-content;
+            padding: var(--spacing-md) var(--spacing-lg);
+        }
+
+        /* Property Cards */
+        .property-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            flex: 0 0 auto;
+            width: 300px;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .property-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.05);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background-color: var(--accent);
+            color: var(--white);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius);
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .property-info {
+            padding: var(--spacing-lg);
+        }
+
+        .property-info h3 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--primary);
+        }
+
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            color: var(--gray);
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-md);
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* Carrusel de Propiedades */
+        .properties-carousel {
+            position: relative;
+            overflow: hidden;
+            padding: 0 var(--spacing-2xl);
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: var(--spacing-xl);
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+            padding: var(--spacing-lg) 0;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .carousel-btn.prev {
+            left: 0;
+        }
+
+        .carousel-btn.next {
+            right: 0;
+        }
+
+        /* Platform Cards */
+        .platforms-section {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .platforms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .platform-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .platform-icon {
+            margin-bottom: var(--spacing-lg);
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .platform-icon img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .booking-icon {
+            color: #003580;
+        }
+
+        .airbnb-icon {
+            color: #FF5A5F;
+        }
+
+        .vrbo-icon {
+            color: #00A2C7;
+        }
+
+        .platform-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: var(--spacing-lg) 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        /* NUEVA SECCIÓN: Comentarios de Google Maps */
+        .reviews-section {
+            padding: var(--spacing-3xl) 0;
+            background-color: var(--light);
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .google-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .rating-stars {
+            color: #FFD700;
+            font-size: 1.5rem;
+        }
+
+        .rating-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Estilos para el widget de Elfsight */
+        .elfsight-widget-container {
+            margin: 0 auto;
+            max-width: 1200px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: var(--spacing-3xl) 0 var(--spacing-lg);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .footer-column h3 {
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.25rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-column a {
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: var(--spacing-lg);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .horizontal-booking-form {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+
+            .horizontal-booking-engine {
+                margin: var(--spacing-lg) auto var(--spacing-2xl);
+                padding: var(--spacing-lg);
+            }
+
+            .properties-carousel {
+                padding: 0 var(--spacing-md);
+            }
+
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="assets/imagenes/logo/logorode.png" alt="Rodero Condos Logo">
+                <h1>Rodero Condos</h1>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menú de navegación">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="propiedades/propiedades.html">Propiedades</a></li>
+                    <li><a href="https://maps.app.goo.gl/yEwUgg5dsjiSb5vp6" target="_blank">Ubicación</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h1 class="fade-in">Vive la Experiencia Caribeña en Cancún</h1>
+            <p class="fade-in">Descubre nuestras 5 exclusivas propiedades vacacionales con reserva directa, sin intermediarios y con el mejor servicio personalizado.</p>
+            <div class="d-flex justify-center gap-3 flex-wrap">
+                <a href="#propiedades" class="btn btn-secondary fade-in">Ver Propiedades</a>
+                <a href="#reservas" class="btn btn-accent fade-in">Reservar Ahora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVO: Motor de Reservas Horizontal -->
+    <div class="container">
+        <div class="horizontal-booking-engine">
+            <form class="horizontal-booking-form" id="horizontal-booking-form">
+                <div class="form-group">
+                    <label for="horizontal-destination">Destino</label>
+                    <select class="form-control" id="horizontal-destination" required>
+                        <option value="">Selecciona destino</option>
+                        <option value="cancun">Cancún</option>
+                        <option value="riviera-maya">Riviera Maya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="horizontal-checkin">Fecha de Entrada</label>
+                    <input type="date" class="form-control" id="horizontal-checkin" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="horizontal-checkout">Fecha de Salida</label>
+                    <input type="date" class="form-control" id="horizontal-checkout" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="horizontal-guests">Huéspedes</label>
+                    <select class="form-control" id="horizontal-guests" required>
+                        <option value="1">1 Huésped</option>
+                        <option value="2" selected>2 Huéspedes</option>
+                        <option value="3">3 Huéspedes</option>
+                        <option value="4">4 Huéspedes</option>
+                        <option value="5">5+ Huéspedes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="horizontal-property">Propiedad</label>
+                    <select class="form-control" id="horizontal-property" required>
+                        <option value="">Todas las propiedades</option>
+                        <option value="vista-mar">Condominio con cocina, Vista Mar y balcon - 3602</option>
+                        <option value="penthouse">Habitacion con balcon y vista al mar - 3603</option>
+                        <option value="golf-beach">Habitacion estandar con doble cama y vista laguna - 3711</option>
+                        <option value="laguna-view">Condominio tipo loft con cocina, balcon y vita al mar - 3811</option>
+                        <option value="beachfront">Habitacion con vista panoramica a la laguna - 3911</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-search me-2"></i>Buscar Disponibilidad
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Properties Section -->
+    <section class="section" id="propiedades">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Nuestras 5 Propiedades Exclusivas</h2>
+                <p class="text-muted">Descubre nuestra selección premium de condominios vacacionales en las mejores ubicaciones de Cancún.</p>
+            </div>
+
+            <div class="properties-carousel">
+                <button class="carousel-btn prev" aria-label="Propiedades anteriores">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="carousel-container" id="properties-carousel">
+                    <!-- Property 1 -->
+                    <article class="property-card">
+                        <div class="property-image">
+                            <img src="assets/imagenes/hero/3602.png" alt="Condominio Vista Mar">
+                            <div class="property-badge">Más Popular</div>
+                        </div>
+                        <div class="property-info">
+                            <h3>Condominio Vista Mar - 3602</h3>
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Zona Hotelera, Cancún</span>
+                            </div>
+                            <p>Lujoso condominio con vista panorámica al mar Caribe y acceso directo a la playa.</p>
+                            <div class="property-features">
+                                <span><i class="fas fa-bed"></i> 3 Habitaciones</span>
+                                <span><i class="fas fa-bath"></i> 2 Baños</span>
+                                <span><i class="fas fa-ruler-combined"></i> 120 m²</span>
+                            </div>
+                            <div class="property-price">$250 USD / noche</div>
+                            <a href="propiedades/3602.html" class="btn btn-secondary btn-full">Reservar Ahora</a>
+                        </div>
+                    </article>
+
+                    <!-- Property 2 -->
+                    <article class="property-card">
+                        <div class="property-image">
+                            <img src="assets/imagenes/hero/3603.png" alt="Penthouse Caribeño">
+                            <div class="property-badge">Exclusivo</div>
+                        </div>
+                        <div class="property-info">
+                            <h3>Habitacion con vista al mar - 3603</h3>
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Puerto Cancún</span>
+                            </div>
+                            <p>Exclusivo penthouse con terraza privada, jacuzzi y vistas espectaculares a la laguna.</p>
+                            <div class="property-features">
+                                <span><i class="fas fa-bed"></i> 4 Habitaciones</span>
+                                <span><i class="fas fa-bath"></i> 3 Baños</span>
+                                <span><i class="fas fa-ruler-combined"></i> 180 m²</span>
+                            </div>
+                            <div class="property-price">$380 USD / noche</div>
+                            <a href="propiedades/3603.html" class="btn btn-secondary btn-full">Reservar Ahora</a>
+                        </div>
+                    </article>
+
+                    <!-- Property 3 -->
+                    <article class="property-card">
+                        <div class="property-image">
+                            <img src="assets/imagenes/hero/3711.png" alt="Condominio Golf & Beach">
+                        </div>
+                        <div class="property-info">
+                            <h3>Habitacion estanda laguna - 3711</h3>
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Puerto Morelos</span>
+                            </div>
+                            <p>Elegante condominio en complejo residencial con acceso a campo de golf y playa privada.</p>
+                            <div class="property-features">
+                                <span><i class="fas fa-bed"></i> 2 Habitaciones</span>
+                                <span><i class="fas fa-bath"></i> 2 Baños</span>
+                                <span><i class="fas fa-ruler-combined"></i> 95 m²</span>
+                            </div>
+                            <div class="property-price">$190 USD / noche</div>
+                            <a href="propiedades/3711.html" class="btn btn-secondary btn-full">Reservar Ahora</a>
+                        </div>
+                    </article>
+
+                    <!-- Property 4 (Nueva) -->
+                    <article class="property-card">
+                        <div class="property-image">
+                            <img src="assets/imagenes/hero/3811.png" alt="Condominio Sunset View">
+                            <div class="property-badge">Vistas Increíbles</div>
+                        </div>
+                        <div class="property-info">
+                            <h3>Condominio con vista al mar - 3811</h3>
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Playa del Carmen</span>
+                            </div>
+                            <p>Moderno condominio con vistas privilegiadas al atardecer y acceso a piscina infinity.</p>
+                            <div class="property-features">
+                                <span><i class="fas fa-bed"></i> 3 Habitaciones</span>
+                                <span><i class="fas fa-bath"></i> 2.5 Baños</span>
+                                <span><i class="fas fa-ruler-combined"></i> 110 m²</span>
+                            </div>
+                            <div class="property-price">$270 USD / noche</div>
+                            <a href="propiedades/3811.html" class="btn btn-secondary btn-full">Reservar Ahora</a>
+                        </div>
+                    </article>
+
+                    <!-- Property 5 (Nueva) -->
+                    <article class="property-card">
+                        <div class="property-image">
+                            <img src="assets/imagenes/hero/3911.png" alt="Condominio Laguna Paradise">
+                        </div>
+                        <div class="property-info">
+                            <h3>Habitacion panoramica a laguna - 3911</h3>
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Laguna Nichupté</span>
+                            </div>
+                            <p>Acogedor condominio frente a la laguna con terraza privada y acceso a manglares.</p>
+                            <div class="property-features">
+                                <span><i class="fas fa-bed"></i> 2 Habitaciones</span>
+                                <span><i class="fas fa-bath"></i> 2 Baños</span>
+                                <span><i class="fas fa-ruler-combined"></i> 85 m²</span>
+                            </div>
+                            <div class="property-price">$180 USD / noche</div>
+                            <a href="propiedades/3911.html" class="btn btn-secondary btn-full">Reservar Ahora</a>
+                        </div>
+                    </article>
+                </div>
+                <button class="carousel-btn next" aria-label="Siguientes propiedades">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section class="platforms-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>También Encuéntranos En</h2>
+                <p class="text-muted">Reserva a través de tus plataformas favoritas con total confianza</p>
+            </div>
+
+            <div class="platforms-grid">
+                <!-- Booking.com Card -->
+                <div class="platform-card fade-in">
+                    <div class="platform-icon">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Booking.com_logo.svg/2560px-Booking.com_logo.svg.png" alt="Booking.com Logo" style="height: 40px;">
+                    </div>
+                    <h3>Booking.com</h3>
+                    <p>Reserva con confianza a través de la plataforma líder mundial de alojamientos. Obtén precios competitivos y políticas flexibles.</p>
+                    
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-number">4.8</div>
+                            <div class="stat-label">Calificación</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">200+</div>
+                            <div class="stat-label">Reseñas</div>
+                        </div>
+                    </div>
+                    
+                    <!-- ENLACE ACTUALIZADO -->
+                    <a href="https://www.booking.com/hotel/mx/rodero-condos.html" target="_blank" class="btn btn-primary">Ver en Booking.com</a>
+                </div>
+                
+                <!-- Airbnb Card -->
+                <div class="platform-card fade-in">
+                    <div class="platform-icon">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Airbnb_Logo_B%C3%A9lo.svg/2560px-Airbnb_Logo_B%C3%A9lo.svg.png" alt="Airbnb Logo" style="height: 40px;">
+                    </div>
+                    <h3>Airbnb</h3>
+                    <p>Experimenta Cancún como un local con nuestras propiedades verificadas. Disfruta de amenities premium y atención personalizada.</p>
+                    
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-number">4.9</div>
+                            <div class="stat-label">Calificación</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">150+</div>
+                            <div class="stat-label">Reseñas</div>
+                        </div>
+                    </div>
+                    
+                    <!-- ENLACE ACTUALIZADO -->
+                    <a href="https://www.airbnb.mx/rooms/1445781165634615989?guests=1&adults=1&s=67&unique_share_id=42fd8428-6cd7-4417-b497-3355462296e6" target="_blank" class="btn btn-primary">Ver en Airbnb</a>
+                </div>
+                
+                <!-- VRBO Card -->
+                <div class="platform-card fade-in">
+                    <div class="platform-icon">
+                        <img src="assets/imagenes/icons/vrbologo.png" alt="VRBO Logo" style="height: 30px;">
+                    </div>
+                    <h3>VRBO</h3>
+                    <p>Perfecto para familias y grupos grandes. Disfruta de espacios amplios, privacidad y todas las comodidades de un hogar.</p>
+                   
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-number">4.7</div>
+                            <div class="stat-label">Calificación</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">120+</div>
+                            <div class="stat-label">Reseñas</div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://www.vrbo.com" target="_blank" class="btn btn-primary">Ver en VRBO</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Widget de Google Reviews 
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="reviews-header">
+                <h2 class="mb-5">Lo Que Dicen Nuestros Huéspedes</h2>
+                <div class="google-rating">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <div class="rating-number">4.7</div>
+                </div>
+                <p class="text-muted">Basado en más de 150 reseñas en Google Maps</p>
+            </div> -->
+
+            <!-- Widget de Elfsight Google Reviews -->
+            <div class="elfsight-widget-container">
+                <div class="elfsight-app-5cc5fce8-7b66-4bf4-a0eb-0b0810726cbc" data-elfsight-app-lazy></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Rodero Condos</h3>
+                    <p>Especialistas en propiedades vacacionales de lujo en Cancún y Riviera Maya. Ofrecemos la mejor experiencia caribeña con reserva directa.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/rodero.condos/" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/roderocondos" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/529983963614" target="_blank" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Nuestras Propiedades</h3>
+                    <ul>
+                        <li><a href="#propiedades">Condominio Vista Mar</a></li>
+                        <li><a href="#propiedades">Penthouse Caribeño</a></li>
+                        <li><a href="#propiedades">Condominio Golf & Beach</a></li>
+                        <li><a href="#propiedades">Condominio Laguna View</a></li>
+                        <li><a href="#propiedades">Condominio Beachfront</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto & Reservas</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+529983963614">998 396 3614</a>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:diego.otero@roderocondos.com.mx">diego.otero@roderocondos.com.mx</a>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-globe"></i>
+                        <a href="https://www.roderocondos.com.mx" target="_blank">www.roderocondos.com.mx</a>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <a href="https://maps.app.goo.gl/yEwUgg5dsjiSb5vp6" target="_blank">Km. 18.7, Blvd. Kukulcan Lot 61, Zona Hotelera</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Rodero Condos. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+
+            // Form Submission - Motor de Reservas Horizontal
+            const horizontalBookingForm = document.getElementById('horizontal-booking-form');
+            if (horizontalBookingForm) {
+                horizontalBookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('¡Gracias por tu interés! Te redirigiremos a nuestra página de reservas.');
+                    // Aquí iría la lógica para procesar la reserva
+                });
+            }
+
+            // Set minimum date for check-in to today
+            const today = new Date().toISOString().split('T')[0];
+            const checkinInput = document.getElementById('horizontal-checkin');
+            const checkoutInput = document.getElementById('horizontal-checkout');
+            
+            if (checkinInput) {
+                checkinInput.min = today;
+                
+                checkinInput.addEventListener('change', function() {
+                    if (checkoutInput) {
+                        checkoutInput.min = this.value;
+                    }
+                });
+            }
+
+            // Carrusel de propiedades
+            const carousel = document.getElementById('properties-carousel');
+            const prevBtn = document.querySelector('.carousel-btn.prev');
+            const nextBtn = document.querySelector('.carousel-btn.next');
+            
+            if (carousel && prevBtn && nextBtn) {
+                const cardWidth = 300 + parseInt(getComputedStyle(carousel).gap);
+                
+                prevBtn.addEventListener('click', function() {
+                    carousel.scrollBy({
+                        left: -cardWidth * 2,
+                        behavior: 'smooth'
+                    });
+                });
+                
+                nextBtn.addEventListener('click', function() {
+                    carousel.scrollBy({
+                        left: cardWidth * 2,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

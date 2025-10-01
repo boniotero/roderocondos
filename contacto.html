@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Rodero Condos | Propiedades Vacacionales de Lujo en Cancún</title>
+    <meta name="description" content="Contáctanos para reservar tu estancia en nuestras exclusivas propiedades vacacionales en Cancún. Te ofrecemos atención personalizada y el mejor servicio.">
+    
+    <!-- Preconexión para mejorar rendimiento -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --white: #ffffff;
+            --gray: #95a5a6;
+            --success: #27ae60;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            --spacing-3xl: 4rem;
+            --font-size-lg: 1.25rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-lg);
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius);
+        }
+
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('assets/imagenes/propiedades/3811/vista.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: var(--spacing-3xl) 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-lg);
+            animation: fadeIn 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin: 0 auto var(--spacing-2xl);
+            animation: fadeIn 1.5s ease;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-lg {
+            padding: var(--spacing-lg) var(--spacing-2xl);
+            font-size: var(--font-size-lg);
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 1px solid var(--gray);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .bg-light {
+            background-color: var(--light);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: var(--gray);
+        }
+
+        .mb-5 {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .mt-3 {
+            margin-top: var(--spacing-lg);
+        }
+
+        .me-2 {
+            margin-right: var(--spacing-sm);
+        }
+
+        /* Flex Utilities */
+        .d-flex {
+            display: flex;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .flex-wrap {
+            flex-wrap: wrap;
+        }
+
+        .gap-3 {
+            gap: var(--spacing-lg);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        /* Carrusel de Contacto */
+        .contact-carousel {
+            position: relative;
+            overflow: hidden;
+            padding: 0 var(--spacing-2xl);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .carousel-container {
+            display: flex;
+            gap: var(--spacing-xl);
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+            padding: var(--spacing-lg) 0;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari and Opera */
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--white);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+        }
+
+        .carousel-btn:hover {
+            background: var(--secondary);
+            color: var(--white);
+        }
+
+        .carousel-btn.prev {
+            left: 0;
+        }
+
+        .carousel-btn.next {
+            right: 0;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--secondary);
+            flex: 0 0 auto;
+            width: 300px;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-card-icon {
+            background-color: var(--secondary);
+            color: var(--white);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--spacing-lg);
+            font-size: 1.5rem;
+        }
+
+        .contact-card h3 {
+            margin-bottom: var(--spacing-md);
+            color: var(--primary);
+        }
+
+        .contact-card p {
+            color: var(--gray);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contact-card .btn {
+            margin-top: var(--spacing-sm);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-2xl);
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-xl);
+        }
+
+        .contact-form h3 {
+            margin-bottom: var(--spacing-lg);
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: var(--spacing-sm);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 0 0 var(--spacing-3xl);
+        }
+
+        .map-container {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background-color: var(--light);
+            padding: var(--spacing-3xl) 0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: var(--spacing-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: var(--spacing-lg);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .faq-question.active {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .faq-answer {
+            padding: 0 var(--spacing-lg);
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-answer.active {
+            padding: var(--spacing-lg);
+            max-height: 500px;
+        }
+
+        .faq-toggle {
+            transition: var(--transition);
+        }
+
+        .faq-question.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: var(--spacing-3xl) 0 var(--spacing-lg);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .footer-column h3 {
+            margin-bottom: var(--spacing-lg);
+            font-size: 1.25rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-column a {
+            color: var(--light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: var(--spacing-lg);
+                box-shadow: var(--shadow);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-carousel {
+                padding: 0 var(--spacing-md);
+            }
+
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="assets/imagenes/logo/logorode.png" alt="Rodero Condos Logo">
+                <h1>Rodero Condos</h1>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Menú de navegación">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="propiedades/propiedades.html">Propiedades</a></li>
+                    <li><a href="https://maps.app.goo.gl/yEwUgg5dsjiSb5vp6" target="_blank">Ubicación</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Contáctanos</h1>
+            <p class="fade-in">Estamos aquí para ayudarte a planificar tu estancia perfecta en Cancún. Contáctanos para cualquier consulta o reserva.</p>
+            <div class="d-flex justify-center gap-3 flex-wrap">
+                <a href="tel:+529983963614" class="btn btn-secondary fade-in">Llamar Ahora</a>
+                <a href="https://wa.me/529983963614" target="_blank" class="btn btn-accent fade-in">WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Estamos Aquí para Ayudarte</h2>
+                <p class="text-muted">Contáctanos por cualquier medio, estamos disponibles para responder tus preguntas y ayudarte con tu reserva.</p>
+            </div>
+
+            <!-- Carrusel de Contacto -->
+            <div class="contact-carousel">
+                <button class="carousel-btn prev" aria-label="Contactos anteriores">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="carousel-container" id="contact-carousel">
+                    <!-- Tarjeta de Teléfono -->
+                    <div class="contact-card fade-in">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Llamada Telefónica</h3>
+                        <p>Disponible de 9:00 AM a 9:00 PM</p>
+                        <a href="tel:+529983963614" class="btn btn-primary">+52 998 396 3614</a>
+                    </div>
+                    
+                    <!-- Tarjeta de WhatsApp -->
+                    <div class="contact-card fade-in">
+                        <div class="contact-card-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3>WhatsApp</h3>
+                        <p>Respuesta inmediata</p>
+                        <a href="https://wa.me/529983963614" target="_blank" class="btn btn-primary">Enviar Mensaje</a>
+                    </div>
+                    
+                    <!-- Tarjeta de Email -->
+                    <div class="contact-card fade-in">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Correo Electrónico</h3>
+                        <p>Respondemos en menos de 24 horas</p>
+                        <a href="mailto:diego.otero@roderocondos.com.mx" class="btn btn-primary">Enviar Email</a>
+                    </div>
+                    
+                    <!-- Tarjeta de Ubicación -->
+                    <div class="contact-card fade-in">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Ubicación</h3>
+                        <p>Km. 18.7, Blvd. Kukulcan Lot 61, Zona Hotelera</p>
+                        <a href="https://maps.app.goo.gl/yEwUgg5dsjiSb5vp6" target="_blank" class="btn btn-primary">Ver en Maps</a>
+                    </div>
+                    
+                    <!-- Tarjeta de Horarios -->
+                    <div class="contact-card fade-in">
+                        <div class="contact-card-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Horario de Atención</h3>
+                        <p>Lunes a Domingo: 9:00 AM - 9:00 PM</p>
+                        <p>Atención 24/7 para emergencias de huéspedes</p>
+                    </div>
+                </div>
+                <button class="carousel-btn next" aria-label="Siguientes contactos">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Solo el formulario -->
+            <div class="contact-grid">
+                <div class="contact-form fade-in">
+                    <h3>Envíanos un Mensaje</h3>
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nombre Completo</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" class="form-control" id="phone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <select class="form-control" id="subject" required>
+                                <option value="">Selecciona un asunto</option>
+                                <option value="reserva">Consulta sobre Reserva</option>
+                                <option value="informacion">Información General</option>
+                                <option value="propiedad">Consulta sobre Propiedad</option>
+                                <option value="grupo">Reserva para Grupo</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="property">Propiedad de Interés</label>
+                            <select class="form-control" id="property">
+                                <option value="">Todas las propiedades</option>
+                                <option value="vista-mar">Condominio Vista Mar</option>
+                                <option value="penthouse">Penthouse Caribeño</option>
+                                <option value="golf-beach">Condominio Golf & Beach</option>
+                                <option value="laguna-view">Condominio Laguna View</option>
+                                <option value="beachfront">Condominio Beachfront</option>
+                                <option value="sunset-view">Condominio Sunset View</option>
+                                <option value="laguna-paradise">Condominio Laguna Paradise</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea class="form-control" id="message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-paper-plane me-2"></i>Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Nuestra Ubicación</h2>
+                <p class="text-muted">Encuéntranos en la mejor zona de Cancún</p>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d119066.0529951019!2d-86.9060208!3d21.1213285!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f4c2b05aef653db%3A0xce32b73c625fcd8a!2sCanc%C3%BAn%2C%20Quintana%20Roo%2C%20M%C3%A9xico!5e0!3m2!1ses!2sus!4v1693425678901!5m2!1ses!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Preguntas Frecuentes</h2>
+                <p class="text-muted">Respuestas a las consultas más comunes de nuestros clientes</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿Cuál es la política de cancelación?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Ofrecemos flexibilidad en nuestras políticas de cancelación. Las cancelaciones realizadas con más de 30 días de antelación reciben un reembolso completo. Entre 15 y 30 días, aplica un cargo del 50%. Para cancelaciones con menos de 15 días, contacta directamente con nosotros para evaluar tu caso particular.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿Qué métodos de pago aceptan?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Aceptamos múltiples métodos de pago para tu comodidad: tarjetas de crédito (Visa, MasterCard, American Express), transferencias bancarias, PayPal y efectivo. Para reservas directas, ofrecemos un 5% de descuento sobre el precio publicado en plataformas.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿Cuál es el horario de check-in y check-out?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>El check-in está disponible a partir de las 3:00 PM y el check-out es antes de las 11:00 AM. Ofrecemos flexibilidad según disponibilidad. Si necesitas horarios especiales, contáctanos con anticipación para coordinar.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿Las propiedades tienen estacionamiento?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, todas nuestras propiedades incluyen estacionamiento gratuito para nuestros huéspedes. La mayoría cuenta con espacios cubiertos y vigilancia 24/7 para mayor seguridad de tu vehículo.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>¿Qué amenities incluyen las propiedades?</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Todas nuestras propiedades incluyen WiFi de alta velocidad, aire acondicionado, TV por cable, cocina completamente equipada, ropa de cama y toallas, y acceso a áreas comunes como piscinas y gimnasios según la propiedad. Consulta los detalles específicos de cada condominio.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Rodero Condos</h3>
+                    <p>Especialistas en propiedades vacacionales de lujo en Cancún y Riviera Maya. Ofrecemos la mejor experiencia caribeña con reserva directa.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/rodero.condos/" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.facebook.com/roderocondos" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://wa.me/529983963614" target="_blank" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Nuestras Propiedades</h3>
+                    <ul>
+                        <li><a href="index.html#propiedades">Condominio Vista Mar</a></li>
+                        <li><a href="index.html#propiedades">Penthouse Caribeño</a></li>
+                        <li><a href="index.html#propiedades">Condominio Golf & Beach</a></li>
+                        <li><a href="index.html#propiedades">Condominio Laguna View</a></li>
+                        <li><a href="index.html#propiedades">Condominio Beachfront</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto & Reservas</h3>
+                    <div class="contact-info">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+529983963614">998 396 3614</a>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:diego.otero@roderocondos.com.mx">diego.otero@roderocondos.com.mx</a>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-globe"></i>
+                        <a href="https://www.roderocondos.com.mx" target="_blank">www.roderocondos.com.mx</a>
+                    </div>
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <a href="https://maps.app.goo.gl/yEwUgg5dsjiSb5vp6" target="_blank">Km. 18.7, Blvd. Kukulcan Lot 61, Zona Hotelera</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Rodero Condos. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const navMenu = document.querySelector('.nav-menu');
+            
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+
+            // Contact Form Submission
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('¡Gracias por tu mensaje! Te contactaremos en menos de 24 horas.');
+                    contactForm.reset();
+                });
+            }
+
+            // FAQ Accordion
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const isActive = answer.classList.contains('active');
+                    
+                    // Close all answers
+                    document.querySelectorAll('.faq-answer').forEach(ans => {
+                        ans.classList.remove('active');
+                    });
+                    document.querySelectorAll('.faq-question').forEach(q => {
+                        q.classList.remove('active');
+                    });
+                    
+                    // Open current answer if it was closed
+                    if (!isActive) {
+                        answer.classList.add('active');
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            // Carrusel de contacto
+            const carousel = document.getElementById('contact-carousel');
+            const prevBtn = document.querySelector('.carousel-btn.prev');
+            const nextBtn = document.querySelector('.carousel-btn.next');
+            
+            if (carousel && prevBtn && nextBtn) {
+                const cardWidth = 300 + parseInt(getComputedStyle(carousel).gap);
+                
+                prevBtn.addEventListener('click', function() {
+                    carousel.scrollBy({
+                        left: -cardWidth * 2,
+                        behavior: 'smooth'
+                    });
+                });
+                
+                nextBtn.addEventListener('click', function() {
+                    carousel.scrollBy({
+                        left: cardWidth * 2,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
